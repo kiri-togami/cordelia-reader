@@ -9,6 +9,8 @@ on:
 jobs:
   build-android-apk:
     runs-on: ubuntu-latest
+    env:
+      GRADLE_OPTS: "-Xmx3g -Dorg.gradle.daemon=false"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -25,18 +27,23 @@ jobs:
           java-version: "17"
 
       - name: Install dependencies
-        run: npm install --legacy-peer-deps && npm install expo-linking --legacy-peer-deps
+        run: npm install --legacy-peer-deps && npx expo install expo-linking -- --legacy-peer-deps
 
       - name: Prebuild Android native project
         run: npx expo prebuild --platform android --non-interactive
 
-      - name: Build release APK
+      - name: Bundle React Native JS and assets
+        run: |
+          mkdir -p android/app/src/main/assets
+          npx react-native bundle --platform android --dev false --entry-file index.ts --bundle-output android/app/src/main/assets/index.android.bundle --assets-dest android/app/src/main/res
+
+      - name: Build debug APK
         working-directory: android
-        run: ./gradlew assembleRelease
+        run: ./gradlew assembleDebug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: cordelia-release-apk
-          path: android/app/build/outputs/apk/release/app-release.apk
+          name: cordelia-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
           
