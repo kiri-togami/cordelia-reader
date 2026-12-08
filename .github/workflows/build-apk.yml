@@ -32,11 +32,6 @@ jobs:
       - name: Prebuild Android native project
         run: npx expo prebuild --platform android --non-interactive
 
-      - name: Bundle React Native JS and assets
-        run: |
-          mkdir -p android/app/src/main/assets
-          npx expo export:embed --platform android --dev false --entry-file expo-router/entry --bundle-output android/app/src/main/assets/index.android.bundle --assets-dest android/app/src/main/res
-
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug
