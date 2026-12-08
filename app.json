@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Cordelia",
+    "slug": "cordelia",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "scheme": "cordelia",
+    "android": {
+      "package": "com.cordelia.pdfreader",
+      "adaptiveIcon": {
+        "backgroundColor": "#000000"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-document-picker",
+      "expo-file-system",
+      "expo-image-picker"
+    ]
+  }
+}
